@@ -1,0 +1,323 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #000000;
+    overflow-x: hidden;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+/* --- ÜST BAR --- */
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 280px;
+    width: calc(100% - 280px);
+    z-index: 1000;
+    background-color: #ffffff;
+}
+
+.thin-line {
+    border: 0;
+    border-top: 1px solid black;
+    width: 100%;
+}
+
+.marquee-container {
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 15px 0;
+    width: 100%;
+}
+
+.marquee-content {
+    display: inline-flex;
+    gap: 100px;
+    animation: marquee 15s linear infinite;
+}
+
+.marquee-content span {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 18px;
+    font-weight: bold;
+    color: black;
+}
+
+@keyframes marquee {
+    0%   { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background-color: #ffffff;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    z-index: 2000;
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.sidebar-logo {
+    width: 280px;
+    height: auto;
+}
+
+.user-info p {
+    color: black;
+    font-weight: 700;
+    text-align: center;
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+.black-line {
+    border: 0;
+    border-top: 4px solid black;
+    margin: 25px 0;
+}
+
+/* --- MENÜ --- */
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.nav-item {
+    position: relative;
+    padding: 10px 0;
+}
+
+.main-title {
+    font-weight: 700;
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+    display: block;
+    overflow: hidden;
+    position: relative;
+    padding: 4px 6px;
+}
+
+.main-title span {
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s ease;
+}
+
+.main-title::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    transition: left 0.3s ease;
+    z-index: 0;
+}
+
+.main-title:hover::before { left: 0; }
+.main-title:hover span { color: white; }
+
+/* --- DROPDOWN --- */
+.dropdown {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    background-color: black;
+    list-style: none;
+    padding: 15px;
+    min-width: 220px;
+    display: none;
+    z-index: 3000;
+}
+
+.nav-item:hover .dropdown { display: block; }
+
+.dropdown li {
+    font-size: 14px;
+    border-bottom: 1px solid #333;
+    white-space: nowrap;
+}
+
+.dropdown li:last-child { border-bottom: none; }
+
+.dropdown li a {
+    text-decoration: none;
+    color: white;
+    display: block;
+    width: 100%;
+    padding: 8px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.dropdown li a span {
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s ease;
+}
+
+.dropdown li a::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background-color: #505050;
+    transition: left 0.3s ease;
+    z-index: 0;
+}
+
+.dropdown li a:hover::before { left: 0; }
+.dropdown li a:hover span { color: white; }
+
+/* --- İLETİŞİM --- */
+.iletisim-bilgi {
+    margin-top: auto;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.iletisim-bilgi a {
+    color: black;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.iletisim-bilgi a:hover { color: #3c3c3c; }
+
+/* --- ANA İÇERİK --- */
+.main-content {
+    margin-left: 280px;
+    padding: 100px 0 50px;
+}
+
+.content-section {
+    min-height: 100vh;
+    margin-bottom: 50px;
+    padding-top: 50px;
+    scroll-margin-top: 80px;
+}
+
+.section-header {
+    font-size: 40px;
+    font-weight: 700;
+    color: #5D0D18;
+    border-left: 10px solid black;
+    padding-left: 20px;
+    margin-bottom: 30px;
+    margin-left: 50px;
+}
+
+/* --- PROJE BLOĞU --- */
+.proje-blok {
+    display: flex;
+    flex-direction: column;
+}
+
+.proje-baslik {
+    font-size: 22px;
+    font-weight: 700;
+    color: #5D0D18;
+    margin: 0 0 10px 50px;
+}
+
+.proje-aciklama {
+    font-size: 15px;
+    color: #333;
+    margin: 0 0 24px 50px;
+    line-height: 1.7;
+}
+
+.proje-foto {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.pdf-buton {
+    display: inline-block;
+    margin: 30px 0 0 50px;
+    padding: 14px 32px;
+    background-color: #5D0D18;
+    color: white;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+}
+
+.pdf-buton::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background-color: black;
+    transition: left 0.3s ease;
+    z-index: 0;
+}
+
+.pdf-buton:hover::before { left: 0; }
+.pdf-buton span { position: relative; z-index: 1; }
+
+/* --- SAYFA GEÇİŞ OKU --- */
+.sayfa-ok-alti {
+    display: flex;
+    justify-content: center;
+    padding: 60px 0 80px;
+}
+
+.ok-tus {
+    width: 52px;
+    height: 52px;
+    background-color: #5D0D18;
+    color: white;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.ok-tus:hover {
+    background-color: black;
+    transform: scale(1.1);
+}
+
+/* --- PLACEHOLDER --- */
+.project-placeholder {
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 30px;
+    border-radius: 10px;
+    margin: 0 50px;
+}
